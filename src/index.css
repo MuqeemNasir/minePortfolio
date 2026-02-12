@@ -1,0 +1,113 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #212529;
+  --card-bg: #f8f9fa;
+  --card-border: #e9ecef;
+  --navbar-bg: rgba(255, 255, 255, 0.95);
+  --section-secondary: #f8f9fa;
+  --primary-color: #0d6efd;
+  --mobile-menu-bg: #ffffff;
+}
+
+[data-theme='dark'] {
+  --bg-color: #050505; /* Deep black */
+  --text-color: #e0e0e0;
+  --card-bg: #121212;
+  --card-border: #333333;
+  --navbar-bg: rgba(5, 5, 5, 0.9);
+  --section-secondary: #0a0a0a;
+  --primary-color: #375a7f;
+  --mobile-menu-bg: #121212;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+  line-height: 1.6;
+  text-align: left; /* Forces Left Align Globally */
+  overflow-x: hidden; /* Prevents horizontal scroll on mobile */
+}
+
+/* Force Sections to use the theme background */
+section {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Bootstrap Overrides for Dark Mode */
+[data-theme='dark'] .bg-light { background-color: var(--section-secondary) !important; }
+[data-theme='dark'] .bg-white { background-color: var(--bg-color) !important; }
+[data-theme='dark'] .text-dark { color: #fff !important; }
+[data-theme='dark'] .text-muted { color: #b0b0b0 !important; }
+[data-theme='dark'] .navbar-light .navbar-nav .nav-link { color: #e0e0e0; }
+[data-theme='dark'] .navbar-light .navbar-brand { color: #fff; }
+
+/* Navbar Mobile Menu Fix */
+.navbar-collapse {
+  background-color: transparent;
+}
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background-color: var(--mobile-menu-bg);
+    padding: 1rem;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+}
+
+/* Projects Card */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+[data-theme='dark'] .card {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  color: #fff;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Skills Card */
+.skill-card {
+  background-color: var(--card-bg); /* Added bg color for visibility */
+  border: 1px solid var(--card-border);
+  color: var(--text-color);
+  transition: 0.3s;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+}
+[data-theme='dark'] .skill-card:hover {
+  background-color: #2a2a2a;
+  border-color: #555;
+}
+
+/* Contact Card */
+.contact-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 20px;
+  text-decoration: none;
+  color: var(--text-color);
+  display: block;
+  transition: transform 0.2s, border-color 0.2s;
+  border-radius: 8px;
+}
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-color);
+  color: var(--text-color);
+}
