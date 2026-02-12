@@ -10,7 +10,7 @@ export default function Hero() {
       <div className="container">
         <div className="row">
           <div className="col-12 col-lg-10 mx-auto text-start">
-            <h5 className="text-primary fw-bold text-uppercase mb-2">
+            <h5 className="text-primary fw-bold text-uppercase mb-3 mt-5">
               Hi, my name is
             </h5>
             <h1 className="fw-bold mb-2" style={{fontSize: 'clamp(2.5rem, 5vw, 4rem)', color: 'var(--text-color)'}}>{myData.name}</h1>
