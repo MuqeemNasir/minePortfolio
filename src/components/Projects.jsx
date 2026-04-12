@@ -10,14 +10,14 @@ export default function Projects() {
         </h2>
         <div className="row">
           {projectsData.map((project) => (
-            <div key={project.id} className="col-12 col-md-6 col-lg-4 mb-4">
+            <div key={project.id} className="col-12 col-md-6 col-lg-4 mb-5">
               <div className="card h-100 shadow border-0 rounded-4 overflow-hidden">
-                <div style={{ height: "200px", overflow: "hidden" }}>
+                <div className="border-bottom" style={{ height: "160px", backgroundColor: "var(--card-bg)" }}>
                   <img
                     src={project.images}
                     alt={project.title}
-                    className="card-img-top w-100 h-100"
-                    style={{ objectFit: "cover" }}
+                    className="w-100 h-100"
+                    style={{ objectFit: "cover", }}
                   />
                 </div>
                 <div className="card-body d-flex flex-column p-4">
@@ -32,9 +32,10 @@ export default function Projects() {
                       Tech Stack:
                     </p>
                     <div className="d-flex flex-wrap gap-3">
-                      {project.tech.map((icon, index) => (
-                        <span key={index} className="fs-5 text-dark">
-                          {icon}
+                      {project.tech.map((techItem, index) => (
+                        <span key={index} className="fs-5 text-dark tech-tooltip-wrapper">
+                          {techItem.icon}
+                          <span className="tooltip-text">{techItem.name}</span>
                         </span>
                       ))}
                     </div>
